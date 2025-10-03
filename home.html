@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Param Global — Fasteners Supplier</title>
+<style>
+  :root{
+    --accent:#832a86;
+    --dark:#111;
+    --muted:#666;
+    --card:#fafafa;
+    --white:#fff;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Segoe UI", Roboto, Arial, sans-serif; color:var(--dark); background:#fff; line-height:1.6;}
+
+  /* HEADER */
+  header{
+    position:fixed; top:0; left:0; right:0; height:78px; display:flex; justify-content:space-between; align-items:center;
+    padding:12px 28px; background:rgba(255,255,255,0.98); border-bottom:1px solid rgba(0,0,0,0.06); z-index:1200;
+  }
+  .logo img{height:75px;}
+  nav a{
+    margin-left:18px; text-decoration:none; font-weight:600; color:var(--dark); padding:6px 8px; border-radius:6px;
+  }
+  nav a:hover{color:var(--accent); background:rgba(131,42,134,0.04);}
+
+  main{margin-top:88px;}
+
+  /* HERO */
+  .hero{
+    position:relative; height:50vh; min-height:260px; max-height:420px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease-in-out;
+  }
+  .hero img.active{opacity:1;}
+  .hero-overlay{
+    position:relative; z-index:6; background:rgba(0,0,0,0.4); padding:20px; border-radius:8px; color:#fff; max-width:1100px; width:90%;
+    text-align:left;
+  }
+  .hero-overlay h1{font-size:clamp(24px,3vw,36px); margin-bottom:10px;}
+  .hero-overlay p{font-size:18px;}
+
+<!-- PRODUCTS CTA / MAIN CATEGORIES -->
+<section id="products-cta">
+  <div class="container">
+    <h2>Main Product Categories</h2>
+    <div class="grid" style="gap:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+      
+      <!-- Bolt Category -->
+      <div class="card" onclick="window.location.href='products.html#bolts'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Bolts</h3>
+      </div>
+
+      <!-- Nuts Category -->
+      <div class="card" onclick="window.location.href='products.html#nuts'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Nuts</h3>
+      </div>
+
+      <!-- Screws Category -->
+      <div class="card" onclick="window.location.href='products.html#screws'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Screws</h3>
+      </div>
+
+      <!-- Washers Category -->
+      <div class="card" onclick="window.location.href='products.html#washers'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Washers</h3>
+      </div>
+
+      <!-- Studs & Rods -->
+      <div class="card" onclick="window.location.href='products.html#studs-rods'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Studs & Rods</h3>
+      </div>
+
+      <!-- Anchors & Rivets -->
+      <div class="card" onclick="window.location.href='products.html#anchors-rivets'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Anchors & Rivets</h3>
+      </div>
+
+      <!-- Custom Fasteners -->
+      <div class="card" onclick="window.location.href='products.html#custom-fasteners'" style="cursor:pointer; background:#fafafa; padding:20px; border-radius:12px; text-align:center;">
+        <h3>Custom Fasteners</h3>
+      </div>
+
+<!-- Main Categories -->
+<div class="grid">
+  <div class="product-category" onclick="location.href='products.html#bolt-section'">
+    <div class="category-title">Bolt</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#nut-section'">
+    <div class="category-title">Nut</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#screw-section'">
+    <div class="category-title">Screw</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#washer-section'">
+    <div class="category-title">Washer</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#studs-rods-section'">
+    <div class="category-title">Stud & Rods</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#anchors-section'">
+    <div class="category-title">Anchors & Rivets</div>
+  </div>
+  <div class="product-category" onclick="location.href='products.html#custom-section'">
+    <div class="category-title">Custom Fasteners</div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+
+  /* PRODUCTS */
+  #products{padding:60px 20px; background:#f9f9f9;}
+  #products h2{font-size:clamp(24px,3vw,32px); text-align:center; margin-bottom:40px; color:var(--accent);}
+  .product-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px;}
+  .product-tile{
+    background:#fff; padding:30px; border-radius:12px; text-align:center; font-weight:700; font-size:20px;
+    text-decoration:none; color:var(--dark); box-shadow:0 6px 18px rgba(0,0,0,0.06); transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .product-tile:hover{transform:translateY(-6px); box-shadow:0 14px 40px rgba(16,24,40,0.08); color:var(--accent);}
+
+  /* INDUSTRIES */
+  #industries{padding:60px 20px;}
+  #industries h2{font-size:clamp(24px,3vw,32px); text-align:center; margin-bottom:40px; color:var(--accent);}
+  .industry-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px;}
+  .industry-card{background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.06); cursor:pointer; transition:transform 0.3s;}
+  .industry-card:hover{transform:translateY(-6px); box-shadow:0 14px 40px rgba(16,24,40,0.08);}
+  .industry-thumb{width:100%; height:200px; object-fit:cover;}
+  .industry-content{padding:16px;}
+  .industry-title{font-size:22px; font-weight:700; margin-bottom:8px;}
+  .industry-desc{color:var(--muted); font-size:16px;}
+
+  /* ABOUT US */
+  #about{padding:60px 20px; background:#f9f9f9;}
+  #about h2{font-size:clamp(24px,3vw,32px); text-align:center; margin-bottom:30px; color:var(--accent);}
+  #about .content{max-width:1000px; margin:0 auto; font-size:18px; line-height:1.8; color:#222;}
+
+  /* FOOTER */
+  footer{background:#0f0f10; color:#fff; text-align:center; padding:26px 18px;}
+  footer .fnlogo{height:36px; margin-bottom:12px; display:inline-block;}
+
+  @media(max-width:768px){
+    .hero-overlay h1{font-size:24px;}
+    .hero-overlay p{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="images/logo.png" alt="Param Global Logo"></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#industries">Industries</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="home">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <img src="images/hero/hero_1.jpg" alt="hero1" class="active">
+    <img src="images/hero/hero_2.jpg" alt="hero2">
+    <img src="images/hero/hero_3.jpg" alt="hero3">
+    <img src="images/hero/hero_4.jpg" alt="hero4">
+    <img src="images/hero/hero_5.jpg" alt="hero5">
+    <div class="hero-overlay">
+      <h1>Param Global — Trusted Fastener Supplier</h1>
+      <p>Expertly reliable, globally experienced, led by a prominent family business, and committed to handling every order seriously.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="product-grid">
+    <a href="products.html#bolt-section" class="product-tile">Bolt</a>
+    <a href="products.html#nut-section" class="product-tile">Nut</a>
+    <a href="products.html#screw-section" class="product-tile">Screw</a>
+    <a href="products.html#washer-section" class="product-tile">Washer</a>
+    <a href="products.html#studs-rods-section" class="product-tile">Studs & Rods</a>
+    <a href="products.html#anchors-section" class="product-tile">Anchors & Rivets</a>
+    <a href="products.html#custom-section" class="product-tile">Custom Fasteners</a>
+  </div>
+  </section>
+
+
+  <!-- INDUSTRIES SECTION -->
+  <section id="industries">
+    <h2>Industries We Serve</h2>
+    <div class="industry-grid">
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/aerospace.jpg" alt="Aerospace">
+        <div class="industry-content">
+          <div class="industry-title">Aerospace</div>
+          <div class="industry-desc">Fasteners for aircraft assemblies and critical components ensuring precision and compliance with aerospace standards.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/automative.jpg" alt="Automotive">
+        <div class="industry-content">
+          <div class="industry-title">Automotive</div>
+          <div class="industry-desc">Fasteners for engine components, chassis, and assemblies with strength and vibration-resistance for OEM and aftermarket needs.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/consumer_goods.jpg" alt="Consumer Goods">
+        <div class="industry-content">
+          <div class="industry-title">Consumer Goods</div>
+          <div class="industry-desc">Durable fasteners for appliances and electronics ensuring reliability and aesthetic finish.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/energy.jpg" alt="Energy & Power">
+        <div class="industry-content">
+          <div class="industry-title">Energy & Power</div>
+          <div class="industry-desc">Robust fasteners for turbines, generators, and power plant assemblies to withstand high stress and environmental conditions.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/infrastructure.webp" alt="Infrastructure">
+        <div class="industry-content">
+          <div class="industry-title">Infrastructure</div>
+          <div class="industry-desc">Fasteners for bridges, buildings, and heavy constructions ensuring strength and long-term durability.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/machinery.jpg" alt="Machinery">
+        <div class="industry-content">
+          <div class="industry-title">Machinery</div>
+          <div class="industry-desc">High-strength fasteners for heavy machinery, industrial equipment, and manufacturing units.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <img class="industry-thumb" src="images/industries/marine.jpg" alt="Marine">
+        <div class="industry-content">
+          <div class="industry-title">Marine</div>
+          <div class="industry-desc">Corrosion-resistant fasteners for ships, offshore platforms, and marine equipment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ...previous sections remain same... -->
+
+  <!-- ABOUT US SECTION -->
+  <section id="about">
+    <h2>About Param Global</h2>
+    <div class="content">
+      Param Global is a family-led business with a new generation highly educated in modern management and export-oriented markets. 
+      We take every order seriously, with the capability to handle large orders efficiently. 
+      Our team is committed to delivering high-quality fasteners and solutions tailored to diverse industries globally.
+    </div>
+  </section>
+
+  <!-- CONTACT / INQUIRY SECTION -->
+  <section id="contact" style="padding:60px 20px; background:#f9f9f9;">
+    <h2 style="font-size:clamp(24px,3vw,32px); text-align:center; margin-bottom:30px; color:#832a86;">Contact & Inquiry</h2>
+    <div style="max-width:900px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+      
+      <!-- Contact Details -->
+      <div>
+        <h3 style="margin-bottom:16px; font-size:20px; font-weight:700;">Contact Details</h3>
+        <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+        <p><strong>Email:</strong> info@paramglobal.com</p>
+        <p><strong>Address:</strong> Param Global Pvt. Ltd., [Your City], India</p>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div>
+        <h3 style="margin-bottom:16px; font-size:20px; font-weight:700;">Send Us an Inquiry</h3>
+        <form id="inquiryForm" style="display:flex; flex-direction:column; gap:16px;">
+          <input type="text" name="name" placeholder="Your Name" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+          <input type="email" name="email" placeholder="Your Email" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+          <input type="tel" name="phone" placeholder="Phone Number" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+          <textarea name="message" placeholder="Your Message / Requirement" rows="5" required style="padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+          <button type="submit" style="padding:12px; background:#832a86; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600;">Submit Inquiry</button>
+        </form>
+        <p id="formMessage" style="margin-top:12px; color:green; display:none;">Thank you! Your inquiry has been sent.</p>
+      </div>
+
+    </div>
+  </section>
+
+<!-- ...footer remains same... -->
+
+<script>
+  // HERO AUTO-SCROLL
+  const heroImages = document.querySelectorAll('.hero img');
+  let currentIndex = 0;
+  setInterval(() => {
+    heroImages[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % heroImages.length;
+    heroImages[currentIndex].classList.add('active');
+  }, 4000);
+
+  // CONTACT FORM SUBMISSION
+  const form = document.getElementById('inquiryForm');
+  const formMessage = document.getElementById('formMessage');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    
+    // Simple front-end validation done via required attributes
+    const formData = new FormData(form);
+    fetch('send_inquiry.php', { // Replace with your backend endpoint
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.ok ? formMessage.style.display='block' : alert('Failed to send inquiry'))
+    .catch(err => alert('Error: '+err));
+    
+    form.reset();
+  });
+</script>
+
+
+</main>
+
+<footer>
+  <img src="images/logo.png" alt="Param Global Logo" class="fnlogo">
+  <p>&copy; 2025 Param Global. All rights reserved.</p>
+</footer>
+
+<script>
+  // HERO AUTO-SCROLL
+  const heroImages = document.querySelectorAll('.hero img');
+  let currentIndex = 0;
+  setInterval(() => {
+    heroImages[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % heroImages.length;
+    heroImages[currentIndex].classList.add('active');
+  }, 4000);
+</script>
+
+</body>
+</html>
